@@ -5,14 +5,12 @@ import OrderSummary from '../components/cart/OrderSummary'
 
 const CartPage = () => {
 
-  const cartItems = useSelector(
-    (state) => state.cart.cartItems
-  )
+  const cartItems = useSelector((state) => state.cart.cartItems)
+  const Mode = useSelector((state) => state.theme.Mode)
 
   return (
-    <div className='grid grid-cols-3 px-4 gap-3 py-3 items-start'>
+    <div className={`grid grid-cols-3 px-4 gap-3 py-3 items-start min-h-screen ${Mode=="dark" ? 'bg-slate-950 text-white' : 'bg-slate-50 text-slate-900'}`}>
 
-      {/* Cart Items */}
       <div className='col-span-2 flex flex-col gap-2.5'>
 
         {cartItems.length > 0 ? (
@@ -23,14 +21,13 @@ const CartPage = () => {
             />
           ))
         ) : (
-          <p className="text-center text-slate-500 py-10">
+          <p className={`text-center py-10 ${Mode=="dark" ? 'text-slate-400' : 'text-slate-500'}`}>
             Your cart is empty.
           </p>
         )}
 
       </div>
 
-      {/* Sticky Order Summary */}
       <div className='col-span-1 sticky top-4 self-start'>
         <OrderSummary />
       </div>
